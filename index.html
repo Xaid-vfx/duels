@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEFI DUELS</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <div class="logo-text">DEFI<br>DUELS</div>
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" id="myDeckTab">My Deck</button>
+                <button class="nav-tab" id="battleTab">Battle</button>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="user-stats" id="userStatsSection" style="display: none;">
+                <div class="stat-item">
+                    <span class="stat-label">XP</span>
+                    <span class="stat-value" id="userXP">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="ticket-icon">🎫</span>
+                    <span class="stat-value" id="ticketCount">0</span>
+                    <span class="stat-label">Ticket</span>
+                </div>
+                <div class="stat-item">
+                    <span class="wallet-icon">💰</span>
+                    <span class="stat-value" id="walletAddress">0.kurallzed.eth</span>
+                </div>
+            </div>
+            <button class="connect-btn" id="connectWallet">Connect</button>
+        </div>
+    </nav>
+
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen active">
+        <div class="home-content">
+            <div class="card-showcase">
+                <div class="hero-card-container" id="heroCards">
+                    <img src="images/hero_card.png" alt="Hero Cards" class="hero-card-image">
+                </div>
+            </div>
+            
+            <div class="press-to-start">
+                <h2>Press to start</h2>
+                <button class="start-btn" id="startBtn">Connect Wallet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Deck Screen -->
+    <div id="deckScreen" class="screen">
+        <div class="deck-content">
+            <div class="deck-header">
+                <h2>Your Deck</h2>
+                <button class="edit-btn" id="editDeck">✏️ Edit</button>
+            </div>
+            
+            <div class="deck-grid">
+                <div class="deck-slot" id="deckSlot1">
+                    <div class="card-placeholder">Card Name</div>
+                </div>
+                <div class="deck-slot" id="deckSlot2">
+                    <div class="card-placeholder">Card Name</div>
+                </div>
+                <div class="deck-slot" id="deckSlot3">
+                    <div class="card-placeholder">Card Name</div>
+                </div>
+                <div class="deck-slot" id="deckSlot4">
+                    <div class="card-placeholder">Card Name</div>
+                </div>
+                <div class="deck-slot" id="deckSlot5">
+                    <div class="card-placeholder">Card Name</div>
+                </div>
+                <div class="deck-slot" id="deckSlot6">
+                    <div class="card-placeholder">Card Name</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Battle Screen -->
+    <div id="battleScreen" class="screen">
+        <div class="battle-content">
+            <h2>Battle Arena</h2>
+            <div class="battle-options">
+                <button class="battle-btn" id="createBattleBtn">Create Battle</button>
+                <button class="battle-btn" id="joinBattleBtn">Join Battle</button>
+                <button class="battle-btn" id="quickBattleBtn">Quick Battle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unlock Pack Modal -->
+    <div id="unlockPackModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="pack-modal-content">
+            <h3 class="modal-title">Unlock Pack</h3>
+            <div class="pack-cards-row" id="packCardsRow">
+                <!-- Pack cards will be inserted here -->
+            </div>
+            <button class="continue-btn" id="continueBtn">Continue</button>
+        </div>
+    </div>
+
+    <!-- Battle Arena Modal -->
+    <div id="battleArenaModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="battle-modal-content">
+            <div class="battle-field">
+                <div class="player-side">
+                    <h3>You</h3>
+                    <div id="playerCards" class="battle-cards"></div>
+                    <div class="battle-stats">
+                        <div>Power: <span id="playerPower">0</span></div>
+                        <div>HP: <span id="playerHP">0</span></div>
+                    </div>
+                </div>
+                <div class="vs-section">
+                    <div class="vs-logo">⚔️ VS ⚔️</div>
+                </div>
+                <div class="opponent-side">
+                    <h3>Opponent</h3>
+                    <div id="opponentCards" class="battle-cards"></div>
+                    <div class="battle-stats">
+                        <div>Power: <span id="opponentPower">0</span></div>
+                        <div>HP: <span id="opponentHP">0</span></div>
+                    </div>
+                </div>
+            </div>
+            <div id="battleResult" class="battle-result"></div>
+            <button id="closeBattle" class="close-battle-btn">Close</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loadingText">Processing...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
